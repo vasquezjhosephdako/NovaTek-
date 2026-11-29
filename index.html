@@ -12,10 +12,10 @@
   <link id="favicon-icon" rel="icon" type="image/png" href="" />
   <title>Novatek | Gestión Comercial</title>
 
-  <!-- Tipografías Inter (UI) y Orbitron (Identidad Novatek Technology) -->
+  <!-- Tipografías Inter (UI), Montserrat & Plus Jakarta Sans (Identidad Novatek) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,7 +26,7 @@
         extend: {
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            brand: ['Orbitron', 'sans-serif'],
+            brand: ['Montserrat', 'Plus Jakarta Sans', 'Inter', 'sans-serif'],
           },
           colors: {
             royal: {
@@ -104,51 +104,11 @@
 
     <!-- ==================== 1. PANEL (DASHBOARD) ==================== -->
     <section id="view-panel" class="space-y-4 pb-4">
-      <!-- Encabezado Superior con Logo Oficial Novatek Technology -->
+      <!-- Encabezado Superior con Logo Oficial Novatek (Sin modificar proporciones, solo escalado) -->
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <!-- Lockup Oficial Novatek Technology sobre fondo negro -->
-            <div class="inline-flex items-center gap-2 bg-black border border-slate-800 px-2.5 py-1.5 rounded-2xl shadow-sm shrink-0">
-              <!-- Isotipo N Oficial con canal interior y píxeles -->
-              <svg viewBox="12 6 88 86" class="w-8 h-8 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo Novatek">
-                <defs>
-                  <radialGradient id="novatekHeaderNGrad" gradientUnits="userSpaceOnUse" cx="54" cy="48" r="46">
-                    <stop offset="0%" stop-color="#33F6FF" />
-                    <stop offset="35%" stop-color="#1CC8F8" />
-                    <stop offset="72%" stop-color="#4E7BF5" />
-                    <stop offset="100%" stop-color="#6B58E8" />
-                  </radialGradient>
-                </defs>
-                <!-- N hueca con canal interior continuo -->
-                <path fill-rule="evenodd" d="M24 14H39L69 44V34H74V28H69V26H74V33H84V85H69V62L39 32V56L34 61V56H30V60L24 66V14ZM28.5 19V57L34.5 51V19H28.5ZM39 21.5V43L73.5 77.5H79.5V37H73.5V56L39 21.5Z" fill="url(#novatekHeaderNGrad)" />
-                <!-- Píxeles escalonados esquina inferior izquierda -->
-                <rect x="34" y="62" width="7" height="7" fill="url(#novatekHeaderNGrad)" />
-                <rect x="27" y="69" width="7" height="7" fill="url(#novatekHeaderNGrad)" />
-                <rect x="27" y="79" width="7" height="7" fill="url(#novatekHeaderNGrad)" />
-                <rect x="17" y="68" width="6" height="6" fill="url(#novatekHeaderNGrad)" />
-                <!-- Píxeles escalonados esquina superior derecha -->
-                <rect x="63" y="28" width="6" height="6" fill="url(#novatekHeaderNGrad)" />
-                <rect x="69" y="18" width="8" height="8" fill="url(#novatekHeaderNGrad)" />
-                <rect x="79" y="9" width="7" height="7" fill="url(#novatekHeaderNGrad)" />
-                <rect x="89" y="19" width="6" height="6" fill="url(#novatekHeaderNGrad)" />
-              </svg>
-
-              <!-- Tipografía Metálica NOVATEK + TECHNOLOGY -->
-              <svg viewBox="0 0 186 44" class="h-7 w-auto block" xmlns="http://www.w3.org/2000/svg" aria-label="NOVATEK TECHNOLOGY">
-                <defs>
-                  <linearGradient id="novatekHeaderChrome" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#FFFFFF" />
-                    <stop offset="44%" stop-color="#E6EEF7" />
-                    <stop offset="51%" stop-color="#7F95AB" />
-                    <stop offset="68%" stop-color="#D4E2F0" />
-                    <stop offset="100%" stop-color="#FFFFFF" />
-                  </linearGradient>
-                </defs>
-                <text x="93" y="23" text-anchor="middle" fill="url(#novatekHeaderChrome)" font-family="'Orbitron', 'Arial Black', sans-serif" font-weight="900" font-size="22" letter-spacing="2.2">NOVATEK</text>
-                <text x="93" y="38" text-anchor="middle" fill="#DCE6F2" font-family="'Orbitron', 'Inter', sans-serif" font-weight="600" font-size="8.2" letter-spacing="4.6">TECHNOLOGY</text>
-              </svg>
-            </div>
+            <div id="header-logo-wrap" class="inline-flex items-center justify-center bg-black border border-slate-800 px-3 py-1.5 rounded-2xl shadow-sm shrink-0"></div>
 
             <button onclick="manualCloudSync()" id="panel-cloud-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
               <span id="panel-cloud-dot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
@@ -481,7 +441,7 @@
     <section id="view-ajustes" class="hidden space-y-4 pb-6">
       <div>
         <h1 class="text-lg font-extrabold text-slate-900 dark:text-white">Ajustes</h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400 font-brand tracking-wider uppercase">Novatek Technology</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 font-brand tracking-wider uppercase">Novatek · Tecnología &amp; Accesorios</p>
       </div>
 
       <!-- Bloque Nube Google Drive -->
@@ -519,6 +479,33 @@
             <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
             Traer de Drive
           </button>
+        </div>
+      </div>
+
+      <!-- Bloque Identidad Visual / Logo Original -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Logotipo del Negocio</span>
+          <span id="set-logo-status" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">Oficial Novatek</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div id="settings-logo-preview" class="w-20 h-20 rounded-2xl bg-black border border-slate-800 flex items-center justify-center p-2 shrink-0 overflow-hidden"></div>
+          <div class="space-y-1.5 flex-1 min-w-0">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              Se escala automáticamente sin alterar proporciones en el panel, ticket digital e ícono de iPhone.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="document.getElementById('custom-logo-input').click()" class="px-3 py-1.5 rounded-xl bg-royal-50 dark:bg-royal-950/60 border border-royal-200 dark:border-royal-800 text-royal-700 dark:text-royal-300 text-[11px] font-bold flex items-center gap-1">
+                <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                Subir PNG/JPG original
+              </button>
+              <button type="button" id="btn-reset-custom-logo" onclick="resetCustomLogo()" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold">
+                Restaurar
+              </button>
+            </div>
+            <input type="file" id="custom-logo-input" accept="image/*" onchange="handleCustomLogoUpload(event)" style="position:fixed;top:-9999px;left:-9999px;opacity:0;" />
+          </div>
         </div>
       </div>
 
@@ -977,7 +964,7 @@
           </button>
           <div>
             <h2 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Cobro</h2>
-            <p class="text-xs text-slate-500 font-brand tracking-wider uppercase">Novatek Technology</p>
+            <p class="text-xs text-slate-500 font-brand tracking-wider uppercase">Novatek · Tecnología &amp; Accesorios</p>
           </div>
         </div>
       </div>
@@ -1144,41 +1131,8 @@
       <!-- Tarjeta Visual del Ticket -->
       <div id="ticket-visual-card" class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
         <div class="text-center border-b border-dashed border-slate-200 dark:border-slate-700 pb-3.5">
-          <!-- Logo Apilado Oficial Novatek Technology idéntico al emblema -->
-          <div class="inline-flex flex-col items-center bg-black border border-slate-800 rounded-2xl px-5 py-3 shadow-sm mb-2">
-            <svg viewBox="12 6 88 86" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Novatek Technology">
-              <defs>
-                <radialGradient id="novatekTicketNGrad" gradientUnits="userSpaceOnUse" cx="54" cy="48" r="46">
-                  <stop offset="0%" stop-color="#33F6FF" />
-                  <stop offset="35%" stop-color="#1CC8F8" />
-                  <stop offset="72%" stop-color="#4E7BF5" />
-                  <stop offset="100%" stop-color="#6B58E8" />
-                </radialGradient>
-              </defs>
-              <path fill-rule="evenodd" d="M24 14H39L69 44V34H74V28H69V26H74V33H84V85H69V62L39 32V56L34 61V56H30V60L24 66V14ZM28.5 19V57L34.5 51V19H28.5ZM39 21.5V43L73.5 77.5H79.5V37H73.5V56L39 21.5Z" fill="url(#novatekTicketNGrad)" />
-              <rect x="34" y="62" width="7" height="7" fill="url(#novatekTicketNGrad)" />
-              <rect x="27" y="69" width="7" height="7" fill="url(#novatekTicketNGrad)" />
-              <rect x="27" y="79" width="7" height="7" fill="url(#novatekTicketNGrad)" />
-              <rect x="17" y="68" width="6" height="6" fill="url(#novatekTicketNGrad)" />
-              <rect x="63" y="28" width="6" height="6" fill="url(#novatekTicketNGrad)" />
-              <rect x="69" y="18" width="8" height="8" fill="url(#novatekTicketNGrad)" />
-              <rect x="79" y="9" width="7" height="7" fill="url(#novatekTicketNGrad)" />
-              <rect x="89" y="19" width="6" height="6" fill="url(#novatekTicketNGrad)" />
-            </svg>
-            <svg viewBox="0 0 186 42" class="h-6 w-auto mt-1 block" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="novatekTicketChrome" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#FFFFFF" />
-                  <stop offset="44%" stop-color="#E6EEF7" />
-                  <stop offset="51%" stop-color="#7F95AB" />
-                  <stop offset="68%" stop-color="#D4E2F0" />
-                  <stop offset="100%" stop-color="#FFFFFF" />
-                </linearGradient>
-              </defs>
-              <text x="93" y="21" text-anchor="middle" fill="url(#novatekTicketChrome)" font-family="'Orbitron', 'Arial Black', sans-serif" font-weight="900" font-size="22" letter-spacing="2.2">NOVATEK</text>
-              <text x="93" y="36" text-anchor="middle" fill="#DCE6F2" font-family="'Orbitron', 'Inter', sans-serif" font-weight="600" font-size="8.2" letter-spacing="4.6">TECHNOLOGY</text>
-            </svg>
-          </div>
+          <!-- Logo Oficial Novatek sobre fondo negro (Proporción original intacta) -->
+          <div id="ticket-logo-wrap" class="inline-flex items-center justify-center bg-black border border-slate-800 rounded-2xl px-4 py-2.5 shadow-sm mb-2"></div>
           <p class="text-[11px] text-slate-400 mt-0.5" id="ticket-date-label">--</p>
           <p class="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-0.5" id="ticket-client-label">Cliente: --</p>
           <div id="ticket-voided-banner" class="hidden mt-2 inline-block bg-red-100 text-red-700 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">
@@ -1468,8 +1422,115 @@
   </div>
 
   <script>
-    // ==================== ÍCONO NATIVO IPHONE / ANDROID (512x512 OFICIAL NOVATEK TECHNOLOGY) ====================
-    function generateAppIcon(useOrbitron = false) {
+    // ==================== IDENTIDAD VISUAL OFICIAL NOVATEK (SIN DEFORMACIONES) ====================
+    function getOfficialNovatekSVG(sizeClass = 'h-11 w-auto block') {
+      return `
+        <svg viewBox="130 205 740 525" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NOVATEK Tecnología y Accesorios">
+          <defs>
+            <linearGradient id="novatekTealShadow" gradientUnits="userSpaceOnUse" x1="372" y1="315" x2="372" y2="395">
+              <stop offset="0%" stop-color="#225750" />
+              <stop offset="100%" stop-color="#56B2A6" />
+            </linearGradient>
+          </defs>
+
+          <!-- Rama vertical derecha del tubo verde azulado (debajo del arco blanco) -->
+          <path d="M372 326V512" stroke="url(#novatekTealShadow)" stroke-width="36" stroke-linecap="round" />
+
+          <!-- Rama diagonal y curva inferior del tubo verde azulado -->
+          <path d="M372 326L545 503C566 524 596 524 614 492" stroke="#56B2A6" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Tubo principal blanco: columna izquierda, arco superior y diagonal principal -->
+          <path d="M336 512V270C336 236 374 224 396 250L568 462" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Pin vertical derecho con nodo circular blanco -->
+          <path d="M531 280H565V404L531 365V280Z" fill="#FFFFFF" />
+          <circle cx="548" cy="254" r="22.5" fill="#000000" stroke="#FFFFFF" stroke-width="17" />
+
+          <!-- Dos ondas inalámbricas verde azulado -->
+          <path d="M615 304C652 352 652 404 615 448" stroke="#56B2A6" stroke-width="34" stroke-linecap="round" />
+          <path d="M663 260C716 330 716 426 661 492" stroke="#56B2A6" stroke-width="34" stroke-linecap="round" />
+
+          <!-- Tipografía Oficial NOVATEK (NOVA ExtraBold + TEK Light) -->
+          <text x="500" y="638" text-anchor="middle" fill="#FFFFFF" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-size="112" letter-spacing="2">
+            <tspan font-weight="800">NOVA</tspan><tspan font-weight="300">TEK</tspan>
+          </text>
+
+          <!-- Subtítulo Oficial TECNOLOGÍA & ACCESORIOS -->
+          <text x="500" y="706" text-anchor="middle" fill="#FFFFFF" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="400" font-size="31.5" letter-spacing="4.2">TECNOLOGÍA &amp; ACCESORIOS</text>
+        </svg>
+      `;
+    }
+
+    function renderLogoInstances() {
+      const customImg = state?.settings?.customLogo || '';
+      const headerWrap = document.getElementById('header-logo-wrap');
+      const ticketWrap = document.getElementById('ticket-logo-wrap');
+      const settingsPrev = document.getElementById('settings-logo-preview');
+      const statusBadge = document.getElementById('set-logo-status');
+      const resetBtn = document.getElementById('btn-reset-custom-logo');
+
+      if (customImg) {
+        if (headerWrap) {
+          headerWrap.innerHTML = `<img src="${customImg}" alt="Novatek" class="h-11 w-auto object-contain block" />`;
+        }
+        if (ticketWrap) {
+          ticketWrap.innerHTML = `<img src="${customImg}" alt="Novatek" class="h-24 w-auto object-contain block" />`;
+        }
+        if (settingsPrev) {
+          settingsPrev.innerHTML = `<img src="${customImg}" alt="Novatek" class="w-full h-full object-contain" />`;
+        }
+        if (statusBadge) statusBadge.textContent = 'Imagen personalizada';
+        if (resetBtn) resetBtn.classList.remove('hidden');
+      } else {
+        if (headerWrap) headerWrap.innerHTML = getOfficialNovatekSVG('h-11 w-auto block');
+        if (ticketWrap) ticketWrap.innerHTML = getOfficialNovatekSVG('h-24 w-auto block');
+        if (settingsPrev) settingsPrev.innerHTML = getOfficialNovatekSVG('w-full h-auto block');
+        if (statusBadge) statusBadge.textContent = 'Oficial Novatek';
+        if (resetBtn) resetBtn.classList.add('hidden');
+      }
+    }
+
+    function handleCustomLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          // Escala proporcionalmente sin recortar ni alterar aspecto (máx 512px)
+          const maxDim = 512;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          state.settings.customLogo = canvas.toDataURL('image/png');
+          saveState();
+          renderLogoInstances();
+          generateAppIcon(true);
+          showToast('Logo original cargado sin modificar proporciones');
+          e.target.value = '';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCustomLogo() {
+      state.settings.customLogo = '';
+      saveState();
+      renderLogoInstances();
+      generateAppIcon(true);
+      showToast('Logo oficial Novatek restaurado');
+    }
+
+    // ==================== ÍCONO NATIVO IPHONE / ANDROID (512x512 PROPORCIÓN EXACTA) ====================
+    function generateAppIcon(useBrandFont = false) {
       try {
         const size = 512;
         const canvas = document.createElement('canvas');
@@ -1477,109 +1538,125 @@
         canvas.height = size;
         const ctx = canvas.getContext('2d');
 
-        // Fondo negro sólido oficial Novatek Technology
+        // Fondo negro sólido oficial Novatek
         ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, size, size);
 
-        // Posicionamiento centrado del isotipo N (escala 2.45 sobre rejilla 110x100)
-        const scale = 2.45;
-        const offsetX = (size - 110 * scale) / 2;
-        const offsetY = 58;
+        const customImg = state?.settings?.customLogo || '';
+        if (customImg) {
+          const img = new Image();
+          img.onload = () => {
+            const pad = 24;
+            const maxBox = size - pad * 2;
+            const scale = Math.min(maxBox / img.width, maxBox / img.height);
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+            const pngData = canvas.toDataURL('image/png');
+            const link = document.getElementById('apple-touch-icon');
+            if (link) link.href = pngData;
+            const fav = document.getElementById('favicon-icon');
+            if (fav) fav.href = pngData;
+          };
+          img.src = customImg;
+          return;
+        }
 
+        // Renderizado vectorial exacto de la rejilla 1000x1000 escalada uniformemente
+        const s = size / 1000;
         ctx.save();
-        ctx.translate(offsetX, offsetY);
-        ctx.scale(scale, scale);
+        ctx.scale(s, s);
 
-        // Degradado radial: centro cian eléctrico -> azul vibrante -> puntas violeta-índigo
-        const radGrad = ctx.createRadialGradient(54, 48, 4, 54, 48, 46);
-        radGrad.addColorStop(0, '#33F6FF');
-        radGrad.addColorStop(0.35, '#1CC8F8');
-        radGrad.addColorStop(0.72, '#4E7BF5');
-        radGrad.addColorStop(1, '#6B58E8');
-
-        ctx.fillStyle = radGrad;
-
-        // N hueca con canal interior continuo (idéntica al SVG del header)
+        // 1. Rama vertical derecha del tubo verde azulado
+        const tealShadow = ctx.createLinearGradient(372, 315, 372, 395);
+        tealShadow.addColorStop(0, '#225750');
+        tealShadow.addColorStop(1, '#56B2A6');
+        ctx.strokeStyle = tealShadow;
+        ctx.lineWidth = 36;
+        ctx.lineCap = 'round';
         ctx.beginPath();
-        // Contorno exterior
-        ctx.moveTo(24, 14);
-        ctx.lineTo(39, 14);
-        ctx.lineTo(69, 44);
-        ctx.lineTo(69, 34);
-        ctx.lineTo(74, 34);
-        ctx.lineTo(74, 28);
-        ctx.lineTo(69, 28);
-        ctx.lineTo(69, 26);
-        ctx.lineTo(74, 26);
-        ctx.lineTo(74, 33);
-        ctx.lineTo(84, 33);
-        ctx.lineTo(84, 85);
-        ctx.lineTo(69, 85);
-        ctx.lineTo(69, 62);
-        ctx.lineTo(39, 32);
-        ctx.lineTo(39, 56);
-        ctx.lineTo(34, 61);
-        ctx.lineTo(34, 56);
-        ctx.lineTo(30, 56);
-        ctx.lineTo(30, 60);
-        ctx.lineTo(24, 66);
+        ctx.moveTo(372, 326);
+        ctx.lineTo(372, 512);
+        ctx.stroke();
+
+        // 2. Rama diagonal y curva inferior verde azulado
+        ctx.strokeStyle = '#56B2A6';
+        ctx.lineWidth = 36;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(372, 326);
+        ctx.lineTo(545, 503);
+        ctx.bezierCurveTo(566, 524, 596, 524, 614, 492);
+        ctx.stroke();
+
+        // 3. Tubo principal blanco
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 36;
+        ctx.beginPath();
+        ctx.moveTo(336, 512);
+        ctx.lineTo(336, 270);
+        ctx.bezierCurveTo(336, 236, 374, 224, 396, 250);
+        ctx.lineTo(568, 462);
+        ctx.stroke();
+
+        // 4. Pin vertical con nodo circular blanco
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.moveTo(531, 280);
+        ctx.lineTo(565, 280);
+        ctx.lineTo(565, 404);
+        ctx.lineTo(531, 365);
         ctx.closePath();
+        ctx.fill();
 
-        // Canal hueco columna izquierda
-        ctx.moveTo(28.5, 19);
-        ctx.lineTo(34.5, 19);
-        ctx.lineTo(34.5, 51);
-        ctx.lineTo(28.5, 57);
-        ctx.closePath();
+        ctx.fillStyle = '#000000';
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 17;
+        ctx.beginPath();
+        ctx.arc(548, 254, 22.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
 
-        // Canal hueco continuo diagonal + columna derecha
-        ctx.moveTo(39, 21.5);
-        ctx.lineTo(73.5, 56);
-        ctx.lineTo(73.5, 37);
-        ctx.lineTo(79.5, 37);
-        ctx.lineTo(79.5, 77.5);
-        ctx.lineTo(73.5, 77.5);
-        ctx.lineTo(39, 43);
-        ctx.closePath();
+        // 5. Ondas inalámbricas verde azulado
+        ctx.strokeStyle = '#56B2A6';
+        ctx.lineWidth = 34;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(615, 304);
+        ctx.bezierCurveTo(652, 352, 652, 404, 615, 448);
+        ctx.stroke();
 
-        ctx.fill('evenodd');
+        ctx.beginPath();
+        ctx.moveTo(663, 260);
+        ctx.bezierCurveTo(716, 330, 716, 426, 661, 492);
+        ctx.stroke();
 
-        // Píxeles escalonados esquina inferior izquierda
-        ctx.fillRect(34, 62, 7, 7);
-        ctx.fillRect(27, 69, 7, 7);
-        ctx.fillRect(27, 79, 7, 7);
-        ctx.fillRect(17, 68, 6, 6);
+        // 6. Tipografía NOVATEK + TECNOLOGÍA & ACCESORIOS
+        const fontFamily = useBrandFont
+          ? '"Montserrat", "Plus Jakarta Sans", sans-serif'
+          : '-apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
 
-        // Píxeles escalonados esquina superior derecha
-        ctx.fillRect(63, 28, 6, 6);
-        ctx.fillRect(69, 18, 8, 8);
-        ctx.fillRect(79, 9, 7, 7);
-        ctx.fillRect(89, 19, 6, 6);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textBaseline = 'alphabetic';
+        ctx.textAlign = 'left';
+
+        ctx.font = `800 112px ${fontFamily}`;
+        const novaW = ctx.measureText('NOVA').width;
+        ctx.font = `300 112px ${fontFamily}`;
+        const tekW = ctx.measureText('TEK').width;
+        const startX = (1000 - (novaW + tekW + 4)) / 2;
+
+        ctx.font = `800 112px ${fontFamily}`;
+        ctx.fillText('NOVA', startX, 638);
+        ctx.font = `300 112px ${fontFamily}`;
+        ctx.fillText('TEK', startX + novaW + 4, 638);
+
+        ctx.textAlign = 'center';
+        ctx.font = `400 31.5px ${fontFamily}`;
+        ctx.fillText('TECNOLOGÍA & ACCESORIOS', 500, 706);
 
         ctx.restore();
-
-        // Tipografía metálica cromada "NOVATEK" con reflejo horizontal marcado
-        const metalGrad = ctx.createLinearGradient(0, 312, 0, 366);
-        metalGrad.addColorStop(0, '#FFFFFF');
-        metalGrad.addColorStop(0.44, '#E6EEF7');
-        metalGrad.addColorStop(0.51, '#7F95AB');
-        metalGrad.addColorStop(0.68, '#D4E2F0');
-        metalGrad.addColorStop(1, '#FFFFFF');
-
-        ctx.fillStyle = metalGrad;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.font = useOrbitron
-          ? '900 50px "Orbitron", sans-serif'
-          : '900 48px "Arial Black", Impact, sans-serif';
-        ctx.fillText('NOVATEK', size / 2, 340);
-
-        // Subtítulo "T E C H N O L O G Y" proporcionado debajo de NOVATEK
-        ctx.fillStyle = '#DCE6F2';
-        ctx.font = useOrbitron
-          ? '600 17px "Orbitron", sans-serif'
-          : '600 17px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.fillText('T  E  C  H  N  O  L  O  G  Y', size / 2, 390);
 
         const pngData = canvas.toDataURL('image/png');
         const link = document.getElementById('apple-touch-icon');
@@ -1621,7 +1698,8 @@
         lastSync: null,
         lowStockThreshold: 3,
         ticketFooter: '¡Gracias por su compra!',
-        theme: 'light' // 'light' | 'dark' | 'system'
+        theme: 'light', // 'light' | 'dark' | 'system'
+        customLogo: ''
       }
     };
 
@@ -1696,7 +1774,8 @@
           lastSync: parsed.settings?.lastSync || null,
           lowStockThreshold: Number(parsed.settings?.lowStockThreshold) || 3,
           ticketFooter: parsed.settings?.ticketFooter ?? '¡Gracias por su compra!',
-          theme: parsed.settings?.theme || 'light'
+          theme: parsed.settings?.theme || 'light',
+          customLogo: parsed.settings?.customLogo || ''
         }
       };
     }
@@ -2952,7 +3031,7 @@
       const subtotalVal = Number(sale.subtotal) || Number((sale.total + discountVal).toFixed(2));
 
       const lines = [
-        `*NOVATEK TECHNOLOGY* · Ticket ${sale.code}`,
+        `*NOVATEK* · Tecnología & Accesorios · Ticket ${sale.code}`,
         `Fecha: ${formatDateTime(sale.date)}`,
         `Cliente: ${sale.clientName}`,
         `------------------------`,
@@ -4220,6 +4299,7 @@
 
     // ==================== RENDER GLOBAL ====================
     function renderAll() {
+      renderLogoInstances();
       renderPanel();
       renderVender();
       renderInventario();
@@ -4238,6 +4318,7 @@
       loadState();
       applyTheme();
       renderAll();
+      generateAppIcon(true);
       if (cloudConfig.url && cloudConfig.pin) {
         pullFromCloud('auto');
       }
