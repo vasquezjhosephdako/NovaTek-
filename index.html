@@ -8,13 +8,14 @@
   <meta name="apple-mobile-web-app-title" content="Novatek" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#F8FAFC" id="meta-theme-color" />
-  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="512x512" href="" />
+  <link id="favicon-icon" rel="icon" type="image/png" href="" />
   <title>Novatek | Gestión Comercial</title>
 
-  <!-- Tipografía Inter -->
+  <!-- Tipografías Inter (UI) y Orbitron (Identidad Novatek Technology) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,6 +26,7 @@
         extend: {
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            brand: ['Orbitron', 'sans-serif'],
           },
           colors: {
             royal: {
@@ -102,17 +104,58 @@
 
     <!-- ==================== 1. PANEL (DASHBOARD) ==================== -->
     <section id="view-panel" class="space-y-4 pb-4">
-      <!-- Encabezado Superior -->
+      <!-- Encabezado Superior con Logo Oficial Novatek Technology -->
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">NOVATEK</span>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <!-- Lockup Oficial Novatek Technology sobre fondo negro -->
+            <div class="inline-flex items-center gap-2 bg-black border border-slate-800 px-2.5 py-1.5 rounded-2xl shadow-sm shrink-0">
+              <!-- Isotipo N Oficial con canal interior y píxeles -->
+              <svg viewBox="12 6 88 86" class="w-8 h-8 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo Novatek">
+                <defs>
+                  <radialGradient id="novatekHeaderNGrad" gradientUnits="userSpaceOnUse" cx="54" cy="48" r="46">
+                    <stop offset="0%" stop-color="#33F6FF" />
+                    <stop offset="35%" stop-color="#1CC8F8" />
+                    <stop offset="72%" stop-color="#4E7BF5" />
+                    <stop offset="100%" stop-color="#6B58E8" />
+                  </radialGradient>
+                </defs>
+                <!-- N hueca con canal interior continuo -->
+                <path fill-rule="evenodd" d="M24 14H39L69 44V34H74V28H69V26H74V33H84V85H69V62L39 32V56L34 61V56H30V60L24 66V14ZM28.5 19V57L34.5 51V19H28.5ZM39 21.5V43L73.5 77.5H79.5V37H73.5V56L39 21.5Z" fill="url(#novatekHeaderNGrad)" />
+                <!-- Píxeles escalonados esquina inferior izquierda -->
+                <rect x="34" y="62" width="7" height="7" fill="url(#novatekHeaderNGrad)" />
+                <rect x="27" y="69" width="7" height="7" fill="url(#novatekHeaderNGrad)" />
+                <rect x="27" y="79" width="7" height="7" fill="url(#novatekHeaderNGrad)" />
+                <rect x="17" y="68" width="6" height="6" fill="url(#novatekHeaderNGrad)" />
+                <!-- Píxeles escalonados esquina superior derecha -->
+                <rect x="63" y="28" width="6" height="6" fill="url(#novatekHeaderNGrad)" />
+                <rect x="69" y="18" width="8" height="8" fill="url(#novatekHeaderNGrad)" />
+                <rect x="79" y="9" width="7" height="7" fill="url(#novatekHeaderNGrad)" />
+                <rect x="89" y="19" width="6" height="6" fill="url(#novatekHeaderNGrad)" />
+              </svg>
+
+              <!-- Tipografía Metálica NOVATEK + TECHNOLOGY -->
+              <svg viewBox="0 0 186 44" class="h-7 w-auto block" xmlns="http://www.w3.org/2000/svg" aria-label="NOVATEK TECHNOLOGY">
+                <defs>
+                  <linearGradient id="novatekHeaderChrome" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="44%" stop-color="#E6EEF7" />
+                    <stop offset="51%" stop-color="#7F95AB" />
+                    <stop offset="68%" stop-color="#D4E2F0" />
+                    <stop offset="100%" stop-color="#FFFFFF" />
+                  </linearGradient>
+                </defs>
+                <text x="93" y="23" text-anchor="middle" fill="url(#novatekHeaderChrome)" font-family="'Orbitron', 'Arial Black', sans-serif" font-weight="900" font-size="22" letter-spacing="2.2">NOVATEK</text>
+                <text x="93" y="38" text-anchor="middle" fill="#DCE6F2" font-family="'Orbitron', 'Inter', sans-serif" font-weight="600" font-size="8.2" letter-spacing="4.6">TECHNOLOGY</text>
+              </svg>
+            </div>
+
             <button onclick="manualCloudSync()" id="panel-cloud-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
               <span id="panel-cloud-dot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
               <span id="panel-cloud-text">Local</span>
             </button>
           </div>
-          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 capitalize leading-none mt-0.5 truncate" id="panel-current-date">Gestión Comercial</p>
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 capitalize leading-none mt-1.5 truncate" id="panel-current-date">Gestión Comercial</p>
         </div>
 
         <button onclick="syncBCVRate(true)" class="shrink-0 flex items-center gap-2 bg-royal-50 dark:bg-slate-900 hover:bg-royal-100 active:scale-95 transition border border-royal-200/80 dark:border-slate-800 px-3 py-1.5 rounded-full shadow-sm">
@@ -438,7 +481,7 @@
     <section id="view-ajustes" class="hidden space-y-4 pb-6">
       <div>
         <h1 class="text-lg font-extrabold text-slate-900 dark:text-white">Ajustes</h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400">novatek</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 font-brand tracking-wider uppercase">Novatek Technology</p>
       </div>
 
       <!-- Bloque Nube Google Drive -->
@@ -924,7 +967,7 @@
     </div>
   </nav>
 
-  <!-- ==================== MODAL 1: COBRO (CHECKOUT DESDE VENDER) ==================== -->
+  <!-- ==================== MODAL 1: COBRO (CHECKOUT DESDE VENDER + DESCUENTO EN $) ==================== -->
   <div id="modal-checkout" class="fixed inset-0 z-50 hidden bg-slate-50 dark:bg-slate-950 overflow-y-auto">
     <div class="max-w-lg mx-auto min-h-screen flex flex-col p-4 pb-8 space-y-4">
       <div class="flex items-center justify-between">
@@ -934,7 +977,7 @@
           </button>
           <div>
             <h2 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Cobro</h2>
-            <p class="text-xs text-slate-500">novatek</p>
+            <p class="text-xs text-slate-500 font-brand tracking-wider uppercase">Novatek Technology</p>
           </div>
         </div>
       </div>
@@ -952,6 +995,40 @@
           <span class="text-sm font-bold text-slate-900 dark:text-white mt-0.5 block" id="checkout-client-name">Venta sin cliente</span>
         </div>
         <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+      </div>
+
+      <!-- Módulo de Descuento en Dólares (Monto Fijo Numérico Opcional) -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <i data-lucide="badge-dollar-sign" class="w-4 h-4 text-royal-600 dark:text-royal-400"></i>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Descuento en dólares ($)</span>
+          </div>
+          <span class="text-[10px] font-semibold text-slate-400">Opcional · Dejar vacío = $0</span>
+        </div>
+        <div class="relative flex items-center">
+          <span class="absolute left-3.5 text-sm font-extrabold text-slate-400 pointer-events-none">$</span>
+          <input
+            type="number"
+            id="checkout-discount-input"
+            inputmode="decimal"
+            step="0.01"
+            min="0"
+            oninput="onCheckoutDiscountChange()"
+            placeholder="0.00"
+            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl pl-8 pr-10 py-2.5 font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-royal-600"
+          />
+          <button
+            type="button"
+            id="checkout-discount-clear"
+            onclick="clearCheckoutDiscount()"
+            class="hidden absolute right-3 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-200 flex items-center justify-center"
+            title="Quitar descuento"
+          >
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <p id="checkout-discount-hint" class="hidden text-[11px] font-semibold text-emerald-600 dark:text-emerald-400"></p>
       </div>
 
       <!-- Switch Queda Fiado -->
@@ -995,6 +1072,14 @@
 
       <!-- Total en Dólares y Equivalente en Bolívares -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 space-y-2">
+        <div id="checkout-subtotal-row" class="hidden flex items-center justify-between text-xs text-slate-500">
+          <span>Subtotal</span>
+          <span class="font-bold text-slate-700 dark:text-slate-300" id="checkout-subtotal-usd">$0,00</span>
+        </div>
+        <div id="checkout-discount-row" class="hidden flex items-center justify-between text-xs text-emerald-600 dark:text-emerald-400">
+          <span>Descuento aplicado</span>
+          <span class="font-extrabold" id="checkout-discount-usd">-$0,00</span>
+        </div>
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-500">Total en dólares</span>
           <span class="text-2xl font-extrabold text-royal-600 dark:text-royal-400" id="checkout-total-usd">$0,00</span>
@@ -1058,8 +1143,42 @@
 
       <!-- Tarjeta Visual del Ticket -->
       <div id="ticket-visual-card" class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
-        <div class="text-center border-b border-dashed border-slate-200 dark:border-slate-700 pb-3">
-          <h4 class="text-lg font-extrabold text-royal-600 dark:text-royal-400">novatek</h4>
+        <div class="text-center border-b border-dashed border-slate-200 dark:border-slate-700 pb-3.5">
+          <!-- Logo Apilado Oficial Novatek Technology idéntico al emblema -->
+          <div class="inline-flex flex-col items-center bg-black border border-slate-800 rounded-2xl px-5 py-3 shadow-sm mb-2">
+            <svg viewBox="12 6 88 86" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Novatek Technology">
+              <defs>
+                <radialGradient id="novatekTicketNGrad" gradientUnits="userSpaceOnUse" cx="54" cy="48" r="46">
+                  <stop offset="0%" stop-color="#33F6FF" />
+                  <stop offset="35%" stop-color="#1CC8F8" />
+                  <stop offset="72%" stop-color="#4E7BF5" />
+                  <stop offset="100%" stop-color="#6B58E8" />
+                </radialGradient>
+              </defs>
+              <path fill-rule="evenodd" d="M24 14H39L69 44V34H74V28H69V26H74V33H84V85H69V62L39 32V56L34 61V56H30V60L24 66V14ZM28.5 19V57L34.5 51V19H28.5ZM39 21.5V43L73.5 77.5H79.5V37H73.5V56L39 21.5Z" fill="url(#novatekTicketNGrad)" />
+              <rect x="34" y="62" width="7" height="7" fill="url(#novatekTicketNGrad)" />
+              <rect x="27" y="69" width="7" height="7" fill="url(#novatekTicketNGrad)" />
+              <rect x="27" y="79" width="7" height="7" fill="url(#novatekTicketNGrad)" />
+              <rect x="17" y="68" width="6" height="6" fill="url(#novatekTicketNGrad)" />
+              <rect x="63" y="28" width="6" height="6" fill="url(#novatekTicketNGrad)" />
+              <rect x="69" y="18" width="8" height="8" fill="url(#novatekTicketNGrad)" />
+              <rect x="79" y="9" width="7" height="7" fill="url(#novatekTicketNGrad)" />
+              <rect x="89" y="19" width="6" height="6" fill="url(#novatekTicketNGrad)" />
+            </svg>
+            <svg viewBox="0 0 186 42" class="h-6 w-auto mt-1 block" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="novatekTicketChrome" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="44%" stop-color="#E6EEF7" />
+                  <stop offset="51%" stop-color="#7F95AB" />
+                  <stop offset="68%" stop-color="#D4E2F0" />
+                  <stop offset="100%" stop-color="#FFFFFF" />
+                </linearGradient>
+              </defs>
+              <text x="93" y="21" text-anchor="middle" fill="url(#novatekTicketChrome)" font-family="'Orbitron', 'Arial Black', sans-serif" font-weight="900" font-size="22" letter-spacing="2.2">NOVATEK</text>
+              <text x="93" y="36" text-anchor="middle" fill="#DCE6F2" font-family="'Orbitron', 'Inter', sans-serif" font-weight="600" font-size="8.2" letter-spacing="4.6">TECHNOLOGY</text>
+            </svg>
+          </div>
           <p class="text-[11px] text-slate-400 mt-0.5" id="ticket-date-label">--</p>
           <p class="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-0.5" id="ticket-client-label">Cliente: --</p>
           <div id="ticket-voided-banner" class="hidden mt-2 inline-block bg-red-100 text-red-700 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">
@@ -1070,6 +1189,14 @@
         <div id="ticket-items-container" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
 
         <div class="border-t border-dashed border-slate-200 dark:border-slate-700 pt-3 space-y-1.5 text-xs">
+          <div id="ticket-subtotal-row" class="hidden flex justify-between text-slate-500">
+            <span>Subtotal</span>
+            <span class="font-bold text-slate-700 dark:text-slate-300" id="ticket-subtotal-usd">$0,00</span>
+          </div>
+          <div id="ticket-discount-row" class="hidden flex justify-between text-emerald-600 dark:text-emerald-400">
+            <span>Descuento</span>
+            <span class="font-extrabold" id="ticket-discount-usd">-$0,00</span>
+          </div>
           <div class="flex justify-between text-slate-500">
             <span>Método de pago</span>
             <span class="font-bold text-slate-800 dark:text-slate-200" id="ticket-method-label">Efectivo</span>
@@ -1341,27 +1468,132 @@
   </div>
 
   <script>
-    // ==================== ÍCONO NATIVO IPHONE / ANDROID ====================
-    (function generateAppIcon() {
+    // ==================== ÍCONO NATIVO IPHONE / ANDROID (512x512 OFICIAL NOVATEK TECHNOLOGY) ====================
+    function generateAppIcon(useOrbitron = false) {
       try {
+        const size = 512;
         const canvas = document.createElement('canvas');
-        canvas.width = 180;
-        canvas.height = 180;
+        canvas.width = size;
+        canvas.height = size;
         const ctx = canvas.getContext('2d');
-        const grad = ctx.createLinearGradient(0, 0, 180, 180);
-        grad.addColorStop(0, '#2563EB');
-        grad.addColorStop(1, '#1E3A8A');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 180, 180);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '800 94px Inter, -apple-system, sans-serif';
+
+        // Fondo negro sólido oficial Novatek Technology
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, size, size);
+
+        // Posicionamiento centrado del isotipo N (escala 2.45 sobre rejilla 110x100)
+        const scale = 2.45;
+        const offsetX = (size - 110 * scale) / 2;
+        const offsetY = 58;
+
+        ctx.save();
+        ctx.translate(offsetX, offsetY);
+        ctx.scale(scale, scale);
+
+        // Degradado radial: centro cian eléctrico -> azul vibrante -> puntas violeta-índigo
+        const radGrad = ctx.createRadialGradient(54, 48, 4, 54, 48, 46);
+        radGrad.addColorStop(0, '#33F6FF');
+        radGrad.addColorStop(0.35, '#1CC8F8');
+        radGrad.addColorStop(0.72, '#4E7BF5');
+        radGrad.addColorStop(1, '#6B58E8');
+
+        ctx.fillStyle = radGrad;
+
+        // N hueca con canal interior continuo (idéntica al SVG del header)
+        ctx.beginPath();
+        // Contorno exterior
+        ctx.moveTo(24, 14);
+        ctx.lineTo(39, 14);
+        ctx.lineTo(69, 44);
+        ctx.lineTo(69, 34);
+        ctx.lineTo(74, 34);
+        ctx.lineTo(74, 28);
+        ctx.lineTo(69, 28);
+        ctx.lineTo(69, 26);
+        ctx.lineTo(74, 26);
+        ctx.lineTo(74, 33);
+        ctx.lineTo(84, 33);
+        ctx.lineTo(84, 85);
+        ctx.lineTo(69, 85);
+        ctx.lineTo(69, 62);
+        ctx.lineTo(39, 32);
+        ctx.lineTo(39, 56);
+        ctx.lineTo(34, 61);
+        ctx.lineTo(34, 56);
+        ctx.lineTo(30, 56);
+        ctx.lineTo(30, 60);
+        ctx.lineTo(24, 66);
+        ctx.closePath();
+
+        // Canal hueco columna izquierda
+        ctx.moveTo(28.5, 19);
+        ctx.lineTo(34.5, 19);
+        ctx.lineTo(34.5, 51);
+        ctx.lineTo(28.5, 57);
+        ctx.closePath();
+
+        // Canal hueco continuo diagonal + columna derecha
+        ctx.moveTo(39, 21.5);
+        ctx.lineTo(73.5, 56);
+        ctx.lineTo(73.5, 37);
+        ctx.lineTo(79.5, 37);
+        ctx.lineTo(79.5, 77.5);
+        ctx.lineTo(73.5, 77.5);
+        ctx.lineTo(39, 43);
+        ctx.closePath();
+
+        ctx.fill('evenodd');
+
+        // Píxeles escalonados esquina inferior izquierda
+        ctx.fillRect(34, 62, 7, 7);
+        ctx.fillRect(27, 69, 7, 7);
+        ctx.fillRect(27, 79, 7, 7);
+        ctx.fillRect(17, 68, 6, 6);
+
+        // Píxeles escalonados esquina superior derecha
+        ctx.fillRect(63, 28, 6, 6);
+        ctx.fillRect(69, 18, 8, 8);
+        ctx.fillRect(79, 9, 7, 7);
+        ctx.fillRect(89, 19, 6, 6);
+
+        ctx.restore();
+
+        // Tipografía metálica cromada "NOVATEK" con reflejo horizontal marcado
+        const metalGrad = ctx.createLinearGradient(0, 312, 0, 366);
+        metalGrad.addColorStop(0, '#FFFFFF');
+        metalGrad.addColorStop(0.44, '#E6EEF7');
+        metalGrad.addColorStop(0.51, '#7F95AB');
+        metalGrad.addColorStop(0.68, '#D4E2F0');
+        metalGrad.addColorStop(1, '#FFFFFF');
+
+        ctx.fillStyle = metalGrad;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('N', 90, 96);
+        ctx.font = useOrbitron
+          ? '900 50px "Orbitron", sans-serif'
+          : '900 48px "Arial Black", Impact, sans-serif';
+        ctx.fillText('NOVATEK', size / 2, 340);
+
+        // Subtítulo "T E C H N O L O G Y" proporcionado debajo de NOVATEK
+        ctx.fillStyle = '#DCE6F2';
+        ctx.font = useOrbitron
+          ? '600 17px "Orbitron", sans-serif'
+          : '600 17px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('T  E  C  H  N  O  L  O  G  Y', size / 2, 390);
+
+        const pngData = canvas.toDataURL('image/png');
         const link = document.getElementById('apple-touch-icon');
-        if (link) link.href = canvas.toDataURL('image/png');
+        if (link) link.href = pngData;
+        const fav = document.getElementById('favicon-icon');
+        if (fav) fav.href = pngData;
       } catch (e) {}
-    })();
+    }
+
+    // Generar inmediatamente para que iOS Safari siempre encuentre el ícono al abrir la hoja de compartir
+    generateAppIcon(false);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => generateAppIcon(true));
+    }
 
     // ==================== ESTADO GLOBAL Y PERSISTENCIA ====================
     const STORAGE_KEY = 'novatek_pro_v2';
@@ -1404,6 +1636,7 @@
     let cart = [];
     let checkoutClientId = '';
     let checkoutPayMethod = 'Efectivo';
+    let checkoutDiscount = 0; // Descuento en dólares ($) aplicado en la venta actual
     let currentTicketId = null;
     let currentFiadoId = null;
     let fiadoPayMethod = 'Efectivo';
@@ -1608,7 +1841,6 @@
 
         const cloudData = json.data;
         if (!cloudData || typeof cloudData !== 'object') {
-          // Primera vez en Drive vacío: subir datos actuales si existen
           await pushToCloud(true, mode !== 'auto');
           return;
         }
@@ -2049,7 +2281,7 @@
             <div onclick="openTicketModal('${s.id}')" class="cursor-pointer bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 flex items-center justify-between gap-3 shadow-sm">
               <div class="min-w-0">
                 <p class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(s.clientName)}</p>
-                <p class="text-[11px] text-slate-400 mt-0.5">${formatDateTime(s.date)} · ${itemCount} art.</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">${formatDateTime(s.date)} · ${itemCount} art.${s.discount > 0 ? ` · Desc. ${formatUSD(s.discount)}` : ''}</p>
               </div>
               <div class="text-right shrink-0">
                 <span class="text-xs font-extrabold ${s.voided ? 'line-through text-slate-400' : 'text-slate-900 dark:text-white'} block">${formatUSD(s.total)}</span>
@@ -2313,17 +2545,73 @@
       lucide.createIcons();
     }
 
-    // ==================== COBRO (CHECKOUT) ====================
+    // ==================== COBRO (CHECKOUT) + DESCUENTO NUMÉRICO EN DÓLARES ====================
     function openCheckoutModal() {
       if (cart.length === 0) {
         showToast('Agrega al menos un producto al carrito', true);
         return;
       }
+      checkoutDiscount = 0;
+      const discInput = document.getElementById('checkout-discount-input');
+      if (discInput) discInput.value = '';
       document.getElementById('checkout-is-fiado').checked = false;
       toggleCheckoutFiado();
       selectCheckoutPayment(checkoutPayMethod || 'Efectivo');
       renderCheckoutItems();
       openModal('modal-checkout');
+    }
+
+    function onCheckoutDiscountChange() {
+      const input = document.getElementById('checkout-discount-input');
+      if (!input) return;
+      const raw = input.value.trim();
+      if (!raw) {
+        checkoutDiscount = 0;
+      } else {
+        const val = parseFloat(raw);
+        checkoutDiscount = (!isNaN(val) && val > 0) ? Number(val.toFixed(2)) : 0;
+      }
+      updateCheckoutTotalsUI();
+    }
+
+    function clearCheckoutDiscount() {
+      checkoutDiscount = 0;
+      const input = document.getElementById('checkout-discount-input');
+      if (input) input.value = '';
+      updateCheckoutTotalsUI();
+    }
+
+    function updateCheckoutTotalsUI() {
+      const subtotalUsd = Number(cart.reduce((a, c) => a + (c.qty * c.price), 0).toFixed(2));
+      const effectiveDiscount = Number(Math.min(subtotalUsd, Math.max(0, checkoutDiscount)).toFixed(2));
+      const finalTotalUsd = Number(Math.max(0, subtotalUsd - effectiveDiscount).toFixed(2));
+
+      const clearBtn = document.getElementById('checkout-discount-clear');
+      const hintEl = document.getElementById('checkout-discount-hint');
+      const subRow = document.getElementById('checkout-subtotal-row');
+      const discRow = document.getElementById('checkout-discount-row');
+
+      if (clearBtn) clearBtn.classList.toggle('hidden', checkoutDiscount <= 0);
+
+      if (effectiveDiscount > 0) {
+        subRow.classList.remove('hidden');
+        discRow.classList.remove('hidden');
+        document.getElementById('checkout-subtotal-usd').textContent = formatUSD(subtotalUsd);
+        document.getElementById('checkout-discount-usd').textContent = `-${formatUSD(effectiveDiscount)}`;
+        if (hintEl) {
+          hintEl.classList.remove('hidden');
+          hintEl.textContent = checkoutDiscount > subtotalUsd
+            ? `Descuento ajustado al máximo de la venta (${formatUSD(effectiveDiscount)})`
+            : `Rebaja de ${formatUSD(effectiveDiscount)} (${formatBs(effectiveDiscount)}) aplicada al total`;
+        }
+      } else {
+        subRow.classList.add('hidden');
+        discRow.classList.add('hidden');
+        if (hintEl) hintEl.classList.add('hidden');
+      }
+
+      document.getElementById('checkout-total-usd').textContent = formatUSD(finalTotalUsd);
+      document.getElementById('checkout-total-bs').textContent = formatBs(finalTotalUsd);
     }
 
     function renderCheckoutItems() {
@@ -2351,9 +2639,7 @@
         `;
       }).join('');
 
-      const totalUsd = cart.reduce((a, c) => a + (c.qty * c.price), 0);
-      document.getElementById('checkout-total-usd').textContent = formatUSD(totalUsd);
-      document.getElementById('checkout-total-bs').textContent = formatBs(totalUsd);
+      updateCheckoutTotalsUI();
 
       const client = state.clients.find(c => c.id === checkoutClientId);
       document.getElementById('checkout-client-name').textContent = client ? client.name : 'Venta sin cliente';
@@ -2382,6 +2668,9 @@
     function clearCartAndCloseCheckout() {
       cart = [];
       checkoutClientId = '';
+      checkoutDiscount = 0;
+      const discInput = document.getElementById('checkout-discount-input');
+      if (discInput) discInput.value = '';
       closeModal('modal-checkout');
       renderVender();
     }
@@ -2449,15 +2738,15 @@
         }
       }
 
-      let totalUsd = 0;
-      let totalProfit = 0;
+      let subtotalUsd = 0;
+      let rawProfit = 0;
       const saleItems = cart.map(item => {
         const prod = state.products.find(p => p.id === item.productId);
         prod.stock -= item.qty;
         const sub = Number((item.qty * item.price).toFixed(2));
         const prof = Number(((item.price - item.cost) * item.qty).toFixed(2));
-        totalUsd += sub;
-        totalProfit += prof;
+        subtotalUsd += sub;
+        rawProfit += prof;
         return {
           productId: item.productId,
           name: item.name,
@@ -2467,8 +2756,10 @@
         };
       });
 
-      totalUsd = Number(totalUsd.toFixed(2));
-      totalProfit = Number(totalProfit.toFixed(2));
+      subtotalUsd = Number(subtotalUsd.toFixed(2));
+      const appliedDiscount = Number(Math.min(subtotalUsd, Math.max(0, checkoutDiscount)).toFixed(2));
+      const totalUsd = Number(Math.max(0, subtotalUsd - appliedDiscount).toFixed(2));
+      const totalProfit = Number((rawProfit - appliedDiscount).toFixed(2));
 
       const nowIso = new Date().toISOString();
       const rateAtSale = state.settings.exchangeRate;
@@ -2502,6 +2793,8 @@
         clientId: clientObj ? clientObj.id : '',
         clientName: clientObj ? clientObj.name : 'Venta sin cliente',
         items: saleItems,
+        subtotal: subtotalUsd,
+        discount: appliedDiscount,
         total: totalUsd,
         profit: totalProfit,
         rateAtSale,
@@ -2513,6 +2806,10 @@
 
       cart = [];
       checkoutClientId = '';
+      checkoutDiscount = 0;
+      const discInput = document.getElementById('checkout-discount-input');
+      if (discInput) discInput.value = '';
+
       saveState();
       closeModal('modal-checkout');
       renderAll();
@@ -2539,6 +2836,13 @@
           <span class="font-extrabold text-slate-900 dark:text-white">${formatUSD(i.qty * i.price)}</span>
         </div>
       `).join('');
+
+      const discountVal = Number(sale.discount) || 0;
+      const subtotalVal = Number(sale.subtotal) || Number((sale.total + discountVal).toFixed(2));
+      document.getElementById('ticket-subtotal-row').classList.toggle('hidden', discountVal <= 0);
+      document.getElementById('ticket-discount-row').classList.toggle('hidden', discountVal <= 0);
+      document.getElementById('ticket-subtotal-usd').textContent = formatUSD(subtotalVal);
+      document.getElementById('ticket-discount-usd').textContent = `-${formatUSD(discountVal)}`;
 
       document.getElementById('ticket-method-label').textContent = sale.method;
       document.getElementById('ticket-total-usd').textContent = formatUSD(sale.total);
@@ -2644,13 +2948,17 @@
       const sale = state.sales.find(s => s.id === currentTicketId);
       if (!sale) return;
 
+      const discountVal = Number(sale.discount) || 0;
+      const subtotalVal = Number(sale.subtotal) || Number((sale.total + discountVal).toFixed(2));
+
       const lines = [
-        `*NOVATEK* · Ticket ${sale.code}`,
+        `*NOVATEK TECHNOLOGY* · Ticket ${sale.code}`,
         `Fecha: ${formatDateTime(sale.date)}`,
         `Cliente: ${sale.clientName}`,
         `------------------------`,
         ...sale.items.map(i => `• ${i.qty}x ${i.name} — ${formatUSD(i.qty * i.price)}`),
         `------------------------`,
+        ...(discountVal > 0 ? [`Subtotal: ${formatUSD(subtotalVal)}`, `Descuento: -${formatUSD(discountVal)}`] : []),
         `Método: ${sale.method}`,
         `*Total: ${formatUSD(sale.total)}* (${formatBs(sale.total, sale.rateAtSale)})`,
         state.settings.ticketFooter || ''
@@ -3220,18 +3528,20 @@
       selectFiadoPayMethod('Efectivo');
 
       document.getElementById('fd-payments-header').textContent = `Abonos Registrados (${c.payments.length})`;
-      const payList = document.getElementById('fd-payments-list');
+      const pList = document.getElementById('fd-payments-list');
       if (c.payments.length === 0) {
-        payList.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">Todavía no hay pagos sobre esta deuda.</p>`;
+        pList.innerHTML = `<p class="text-xs text-slate-400">Sin abonos todavía.</p>`;
       } else {
-        payList.innerHTML = c.payments.map(p => `
+        pList.innerHTML = c.payments.map(p => `
           <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-3 flex items-center justify-between">
             <div>
-              <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 block">${formatUSD(p.amount)}</span>
+              <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 block">+${formatUSD(p.amountUsd)}</span>
               <span class="text-[11px] text-slate-400">${formatDateTime(p.date)} · ${escapeHTML(p.method)}</span>
-              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">${formatBs(p.amount, p.rateAtPayment)} a ${formatRate(p.rateAtPayment)}</span>
             </div>
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+            <div class="text-right">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">${formatBs(p.amountUsd, p.rateAtPayment)}</span>
+              <span class="text-[10px] text-slate-400">Tasa: ${formatRate(p.rateAtPayment)}</span>
+            </div>
           </div>
         `).join('');
       }
@@ -3244,11 +3554,6 @@
       if (c && c.saleId) openTicketModal(c.saleId);
     }
 
-    function updateFiadoAbonoPreview() {
-      const val = parseFloat(document.getElementById('fd-abono-input').value) || 0;
-      document.getElementById('fd-abono-bs-preview').textContent = formatBs(val);
-    }
-
     function selectFiadoPayMethod(method) {
       fiadoPayMethod = method;
       document.querySelectorAll('.fd-method-btn').forEach(btn => {
@@ -3259,45 +3564,44 @@
       });
     }
 
+    function updateFiadoAbonoPreview() {
+      const val = parseFloat(document.getElementById('fd-abono-input').value) || 0;
+      document.getElementById('fd-abono-bs-preview').textContent = formatBs(val);
+    }
+
     function submitFiadoAbono() {
       const c = state.credits.find(item => item.id === currentFiadoId);
       if (!c) return;
-
-      const rawVal = parseFloat(document.getElementById('fd-abono-input').value);
-      if (!rawVal || rawVal <= 0) {
-        showToast('Ingresa un monto válido para abonar', true);
+      const val = parseFloat(document.getElementById('fd-abono-input').value) || 0;
+      if (val <= 0) {
+        showToast('Ingresa un monto válido en dólares', true);
+        return;
+      }
+      if (val > c.remainingAmount + 0.01) {
+        showToast(`El abono supera el saldo pendiente (${formatUSD(c.remainingAmount)})`, true);
         return;
       }
 
-      const applied = Math.min(c.remainingAmount, Number(rawVal.toFixed(2)));
-      const nowIso = new Date().toISOString();
+      const applied = Number(Math.min(val, c.remainingAmount).toFixed(2));
       const rateNow = state.settings.exchangeRate;
+
+      c.payments.unshift({
+        id: genId('abono'),
+        date: new Date().toISOString(),
+        amountUsd: applied,
+        rateAtPayment: rateNow,
+        amountBsFrozen: Number((applied * rateNow).toFixed(2)),
+        method: fiadoPayMethod
+      });
 
       c.paidAmount = Number((c.paidAmount + applied).toFixed(2));
       c.remainingAmount = Number(Math.max(0, c.totalAmount - c.paidAmount).toFixed(2));
-
-      if (c.remainingAmount <= 0.009) {
-        c.remainingAmount = 0;
-        c.status = 'completado';
-        const linkedSale = state.sales.find(s => s.id === c.saleId);
-        if (linkedSale) linkedSale.method = `Fiado (${fiadoPayMethod})`;
-      } else {
-        c.status = 'parcial';
-      }
-
-      c.payments.unshift({
-        id: genId('pay'),
-        date: nowIso,
-        amount: applied,
-        method: fiadoPayMethod,
-        rateAtPayment: rateNow,
-        bsFrozen: Number((applied * rateNow).toFixed(2))
-      });
+      c.status = c.remainingAmount <= 0.009 ? 'completado' : 'parcial';
 
       saveState();
       renderAll();
       openFiadoDetail(c.id);
-      showToast('Abono registrado correctamente');
+      showToast(c.status === 'completado' ? '¡Fiado saldado por completo!' : 'Abono registrado');
     }
 
     function deleteCurrentFiado() {
@@ -3305,7 +3609,7 @@
       if (!c) return;
       openConfirmModal(
         'Eliminar fiado',
-        `¿Seguro que deseas eliminar el registro de crédito de ${c.clientName}?`,
+        `¿Seguro que deseas eliminar la cuenta por cobrar de ${c.clientName}?`,
         () => {
           state.credits = state.credits.filter(item => item.id !== c.id);
           saveState();
@@ -3316,11 +3620,11 @@
       );
     }
 
-    // ==================== SUBVISTA A: HISTORIAL ====================
-    function setHistStatusFilter(st) {
-      histStatusFilter = st;
+    // ==================== HISTORIAL DE VENTAS ====================
+    function setHistStatusFilter(status) {
+      histStatusFilter = status;
       document.querySelectorAll('.hist-status-btn').forEach(btn => {
-        const active = btn.dataset.histStatus === st;
+        const active = btn.dataset.histStatus === status;
         btn.className = active
           ? 'hist-status-btn py-1.5 rounded-full text-xs font-bold bg-royal-600 text-white'
           : 'hist-status-btn py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300';
@@ -3329,65 +3633,74 @@
     }
 
     function renderHistorial() {
-      const inPeriod = state.sales.filter(s => isDateInPeriod(s.date, 'hist'));
-      const valid = inPeriod.filter(s => !s.voided);
-      const voided = inPeriod.filter(s => s.voided);
-
-      document.getElementById('hist-kpi-income').textContent = formatUSD(valid.reduce((a, s) => a + s.total, 0));
-      document.getElementById('hist-kpi-tickets').textContent = `${valid.length} ${valid.length === 1 ? 'ticket' : 'tickets'}`;
-      document.getElementById('hist-kpi-voided').textContent = voided.length;
-
       const q = normalizeText(document.getElementById('hist-search').value);
-      const filtered = inPeriod.filter(s => {
-        const matchStatus =
-          histStatusFilter === 'todas' ||
-          (histStatusFilter === 'cobradas' && !s.voided && s.type !== 'fiado') ||
-          (histStatusFilter === 'fiadas' && !s.voided && s.type === 'fiado') ||
-          (histStatusFilter === 'anuladas' && s.voided);
+      const inPeriod = state.sales.filter(s => isDateInPeriod(s.date, 'hist'));
 
-        if (!matchStatus) return false;
+      const validInPeriod = inPeriod.filter(s => !s.voided);
+      const voidedInPeriod = inPeriod.filter(s => s.voided);
+      const totalIncome = validInPeriod.reduce((a, s) => a + s.total, 0);
+
+      document.getElementById('hist-kpi-income').textContent = formatUSD(totalIncome);
+      document.getElementById('hist-kpi-tickets').textContent = `${validInPeriod.length} tickets`;
+      document.getElementById('hist-kpi-voided').textContent = voidedInPeriod.length;
+
+      const filtered = inPeriod.filter(s => {
+        if (histStatusFilter === 'cobradas' && (s.voided || s.type === 'fiado')) return false;
+        if (histStatusFilter === 'fiadas' && (s.voided || s.type !== 'fiado')) return false;
+        if (histStatusFilter === 'anuladas' && !s.voided) return false;
+
         if (!q) return true;
-        const text = normalizeText(s.clientName + ' ' + s.items.map(i => i.name).join(' ') + ' ' + (s.code || ''));
-        return text.includes(q);
+        const haystack = normalizeText(s.clientName + ' ' + s.code + ' ' + s.items.map(i => i.name).join(' '));
+        return haystack.includes(q);
       });
 
       const list = document.getElementById('hist-list');
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Ninguna venta en este rango.</div>`;
+        list.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">No hay ventas en este filtro.</div>`;
         return;
       }
 
       list.innerHTML = filtered.map(s => {
-        const count = s.items.reduce((a, i) => a + i.qty, 0);
+        const badgeStyle = s.voided
+          ? 'bg-red-100 text-red-700'
+          : s.type === 'fiado'
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-emerald-50 text-emerald-700';
+        const badgeLabel = s.voided ? 'Anulada' : s.type === 'fiado' ? 'Fiada' : s.method;
+
         return `
           <div onclick="openTicketModal('${s.id}')" class="cursor-pointer bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-sm">
             <div class="min-w-0">
-              <p class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(s.clientName)}</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">${formatDateTime(s.date)} · ${escapeHTML(s.method)}</p>
-              <p class="text-[11px] text-royal-600 dark:text-royal-400 font-semibold mt-0.5">${escapeHTML(s.code || '')} · ${count} artículo(s)</p>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(s.clientName)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeStyle}">${escapeHTML(badgeLabel)}</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">${formatDateTime(s.date)} · ${s.code}${s.discount > 0 ? ` · Desc. ${formatUSD(s.discount)}` : ''}</p>
             </div>
             <div class="text-right shrink-0">
               <span class="text-sm font-extrabold ${s.voided ? 'line-through text-slate-400' : 'text-royal-600 dark:text-royal-400'} block">${formatUSD(s.total)}</span>
-              <span class="text-[11px] text-slate-400 block">${formatBs(s.total, s.rateAtSale)}</span>
-              <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${s.voided ? 'bg-red-100 text-red-700' : s.type === 'fiado' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">
-                ${s.voided ? 'Anulada' : s.type === 'fiado' ? 'Fiado' : 'Cobrada'}
-              </span>
+              <span class="text-[10px] text-slate-400">${formatBs(s.total, s.rateAtSale)}</span>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // ==================== SUBVISTA B: CLIENTES ====================
+    // ==================== CLIENTES ====================
     function handleAddClient(e) {
       e.preventDefault();
-      const name = document.getElementById('client-name-input').value.trim();
-      const phone = document.getElementById('client-phone-input').value.trim();
+      const nameIn = document.getElementById('client-name-input');
+      const phoneIn = document.getElementById('client-phone-input');
+      const name = nameIn.value.trim();
       if (!name) return;
 
-      state.clients.unshift({ id: genId('cli'), name, phone });
-      document.getElementById('client-name-input').value = '';
-      document.getElementById('client-phone-input').value = '';
+      state.clients.unshift({
+        id: genId('cli'),
+        name,
+        phone: phoneIn.value.trim()
+      });
+      nameIn.value = '';
+      phoneIn.value = '';
       saveState();
       renderClientes();
       showToast('Cliente registrado');
@@ -3403,7 +3716,7 @@
     function renderClientes() {
       const list = document.getElementById('clientes-list');
       if (state.clients.length === 0) {
-        list.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">No has agregado clientes aún.</div>`;
+        list.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Sin clientes guardados aún.</div>`;
         return;
       }
       list.innerHTML = state.clients.map(c => `
@@ -3412,7 +3725,7 @@
             <p class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHTML(c.name)}</p>
             <p class="text-[11px] text-slate-400">${c.phone ? escapeHTML(c.phone) : 'Sin teléfono'}</p>
           </div>
-          <button onclick="deleteClient('${c.id}')" class="text-red-500 hover:text-red-700 p-1.5">
+          <button onclick="deleteClient('${c.id}')" class="text-red-500 p-1.5">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
         </div>
@@ -3420,95 +3733,103 @@
       lucide.createIcons();
     }
 
-    // ==================== SUBVISTA C: BITÁCORA ====================
+    // ==================== BITÁCORA (LIBRO DE ENTRADAS Y SALIDAS) ====================
     function renderBitacora() {
-      const events = [];
+      const entries = [];
 
+      // Ventas de contado válidas (Entradas)
       state.sales.forEach(s => {
-        if (s.voided) return;
-        if (s.type !== 'fiado') {
-          events.push({
+        if (!s.voided && s.type !== 'fiado' && isDateInPeriod(s.date, 'bit')) {
+          entries.push({
             date: s.date,
             title: `Venta · ${s.clientName}`,
-            sub: `${s.method} (${s.items.length} prod.)`,
+            sub: `${s.method} · ${s.code}${s.discount > 0 ? ` · Desc. ${formatUSD(s.discount)}` : ''}`,
             amount: s.total,
-            type: 'in'
+            kind: 'in'
           });
         }
       });
 
+      // Abonos de fiados (Entradas)
       state.credits.forEach(c => {
         c.payments.forEach(p => {
-          events.push({
-            date: p.date,
-            title: `Abono fiado · ${c.clientName}`,
-            sub: p.method,
-            amount: p.amount,
-            type: 'in'
-          });
+          if (isDateInPeriod(p.date, 'bit')) {
+            entries.push({
+              date: p.date,
+              title: `Abono fiado · ${c.clientName}`,
+              sub: `${p.method} · Tasa ${formatRate(p.rateAtPayment)}`,
+              amount: p.amountUsd,
+              kind: 'in'
+            });
+          }
         });
       });
 
+      // Gastos (Salidas)
       state.expenses.forEach(e => {
-        events.push({
-          date: e.date,
-          title: `Gasto · ${e.desc}`,
-          sub: formatBs(e.usd, e.rateAtTime),
-          amount: e.usd,
-          type: 'out'
-        });
+        if (isDateInPeriod(e.date, 'bit')) {
+          entries.push({
+            date: e.date,
+            title: `Gasto · ${e.description}`,
+            sub: formatBs(e.usd, e.rate),
+            amount: e.usd,
+            kind: 'out'
+          });
+        }
       });
 
-      state.investments.forEach(i => {
-        events.push({
-          date: i.date,
-          title: i.isCapitalInjection ? `Inyección capital · ${i.summary}` : `Inversión · ${i.summary}`,
-          sub: i.note || (i.type === 'recompra' ? 'Recompra mercancía' : 'Otro'),
-          amount: i.usd,
-          type: i.isCapitalInjection ? 'in' : 'out'
-        });
+      // Inversiones
+      state.investments.forEach(inv => {
+        if (isDateInPeriod(inv.date, 'bit')) {
+          entries.push({
+            date: inv.date,
+            title: `${inv.isCapitalInjection ? 'Inyección capital' : 'Inversión'} · ${inv.description}`,
+            sub: inv.note || (inv.type === 'recompra' ? 'Recompra inventario' : 'Otro'),
+            amount: inv.usd,
+            kind: inv.isCapitalInjection ? 'in' : 'out'
+          });
+        }
       });
 
-      const inPeriod = events
-        .filter(ev => isDateInPeriod(ev.date, 'bit'))
-        .sort((a, b) => new Date(b.date) - new Date(a.date));
+      entries.sort((a, b) => new Date(b.date) - new Date(a.date));
 
-      const inflows = inPeriod.filter(e => e.type === 'in').reduce((a, e) => a + e.amount, 0);
-      const outflows = inPeriod.filter(e => e.type === 'out').reduce((a, e) => a + e.amount, 0);
+      const totalIn = entries.filter(e => e.kind === 'in').reduce((a, e) => a + e.amount, 0);
+      const totalOut = entries.filter(e => e.kind === 'out').reduce((a, e) => a + e.amount, 0);
 
-      document.getElementById('bit-inflows').textContent = formatUSD(inflows);
-      document.getElementById('bit-outflows').textContent = formatUSD(outflows);
+      document.getElementById('bit-inflows').textContent = formatUSD(totalIn);
+      document.getElementById('bit-outflows').textContent = formatUSD(totalOut);
 
       const list = document.getElementById('bitacora-list');
-      if (inPeriod.length === 0) {
-        list.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Sin movimientos en el periodo.</div>`;
+      if (entries.length === 0) {
+        list.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">No hay movimientos en este periodo.</div>`;
         return;
       }
 
-      list.innerHTML = inPeriod.map(ev => `
+      list.innerHTML = entries.map(e => `
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <p class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHTML(ev.title)}</p>
-            <p class="text-[11px] text-slate-400">${formatDateTime(ev.date)} · ${escapeHTML(ev.sub)}</p>
+            <p class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(e.title)}</p>
+            <p class="text-[11px] text-slate-400">${formatDateTime(e.date)} · ${escapeHTML(e.sub)}</p>
           </div>
-          <span class="text-xs font-extrabold shrink-0 ${ev.type === 'in' ? 'text-emerald-600' : 'text-red-600'}">
-            ${ev.type === 'in' ? '+' : '-'}${formatUSD(ev.amount)}
+          <span class="text-xs font-extrabold shrink-0 ${e.kind === 'in' ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}">
+            ${e.kind === 'in' ? '+' : '-'}${formatUSD(e.amount)}
           </span>
         </div>
       `).join('');
     }
 
-    // ==================== SUBVISTA D: GASTOS ====================
+    // ==================== GASTOS (DÓLARES <-> BOLÍVARES BIDIRECCIONAL) ====================
     function syncExpenseCurrency(source) {
       const rate = state.settings.exchangeRate || 1;
-      const usdEl = document.getElementById('exp-usd');
-      const bsEl = document.getElementById('exp-bs');
+      const usdIn = document.getElementById('exp-usd');
+      const bsIn = document.getElementById('exp-bs');
+
       if (source === 'usd') {
-        const u = parseFloat(usdEl.value) || 0;
-        bsEl.value = u > 0 ? (u * rate).toFixed(2) : '';
+        const u = parseFloat(usdIn.value);
+        bsIn.value = !isNaN(u) && u > 0 ? (u * rate).toFixed(2) : '';
       } else {
-        const b = parseFloat(bsEl.value) || 0;
-        usdEl.value = b > 0 ? (b / rate).toFixed(2) : '';
+        const b = parseFloat(bsIn.value);
+        usdIn.value = !isNaN(b) && b > 0 ? (b / rate).toFixed(2) : '';
       }
     }
 
@@ -3516,14 +3837,18 @@
       e.preventDefault();
       const desc = document.getElementById('exp-desc').value.trim();
       const usd = parseFloat(document.getElementById('exp-usd').value) || 0;
+      const rate = state.settings.exchangeRate;
+      const bs = parseFloat(document.getElementById('exp-bs').value) || Number((usd * rate).toFixed(2));
+
       if (!desc || usd <= 0) return;
 
       state.expenses.unshift({
         id: genId('exp'),
         date: new Date().toISOString(),
-        desc,
+        description: desc,
         usd: Number(usd.toFixed(2)),
-        rateAtTime: state.settings.exchangeRate
+        bs: Number(bs.toFixed(2)),
+        rate
       });
 
       document.getElementById('exp-desc').value = '';
@@ -3532,7 +3857,7 @@
       saveState();
       renderGastos();
       renderPanel();
-      showToast('Gasto guardado');
+      showToast('Gasto registrado');
     }
 
     function deleteExpense(id) {
@@ -3547,18 +3872,18 @@
       document.getElementById('exp-rate-hint').textContent = `Convertido con la tasa actual de ${formatRate(state.settings.exchangeRate)}`;
       const list = document.getElementById('gastos-list');
       if (state.expenses.length === 0) {
-        list.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Sin gastos registrados.</div>`;
+        list.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Sin gastos registrados.</div>`;
         return;
       }
       list.innerHTML = state.expenses.map(e => `
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 flex items-center justify-between gap-2">
           <div>
-            <p class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHTML(e.desc)}</p>
-            <p class="text-[11px] text-slate-400">${formatDateTime(e.date)} · ${formatBs(e.usd, e.rateAtTime)}</p>
+            <p class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHTML(e.description)}</p>
+            <p class="text-[11px] text-slate-400">${formatDateTime(e.date)} · ${formatBs(e.usd, e.rate)}</p>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold text-red-600">${formatUSD(e.usd)}</span>
-            <button onclick="deleteExpense('${e.id}')" class="text-slate-400 hover:text-red-600 p-1">
+            <span class="text-xs font-extrabold text-red-600 dark:text-red-400">-${formatUSD(e.usd)}</span>
+            <button onclick="deleteExpense('${e.id}')" class="text-slate-400 hover:text-red-500 p-1">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
           </div>
@@ -3567,7 +3892,7 @@
       lucide.createIcons();
     }
 
-    // ==================== SUBVISTA E: INVERSIONES ====================
+    // ==================== INVERSIONES (RECOMPRA + OTRO + INYECCIÓN CAPITAL) ====================
     function setInvestmentType(type) {
       invType = type;
       document.getElementById('btn-inv-type-recompra').className = type === 'recompra'
@@ -3588,15 +3913,15 @@
         box.classList.add('hidden');
         return;
       }
-      const matches = state.products.filter(p => fuzzyMatchProduct(p, q)).slice(0, 8);
+      const matches = state.products.filter(p => fuzzyMatchProduct(p, q)).slice(0, 6);
       box.classList.remove('hidden');
       if (matches.length === 0) {
-        box.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">No se encontró. Puedes crearlo abajo.</p>`;
+        box.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">Sin coincidencias. Usa "Crear producto nuevo".</p>`;
       } else {
         box.innerHTML = matches.map(p => `
-          <button type="button" onclick="addProductToRecompra('${p.id}')" class="w-full bg-white dark:bg-slate-900 rounded-lg px-3 py-2 flex items-center justify-between text-left text-xs">
-            <span class="font-bold text-slate-800 dark:text-slate-200 truncate">${escapeHTML(p.name)}</span>
-            <span class="text-[11px] font-bold text-royal-600 shrink-0 ml-2">+ Agregar</span>
+          <button type="button" onclick="addProductToRecompra('${p.id}')" class="w-full p-2 rounded-lg bg-white dark:bg-slate-900 flex items-center justify-between text-left hover:bg-royal-50">
+            <span class="text-xs font-bold text-slate-800 dark:text-white truncate">${escapeHTML(p.name)}</span>
+            <span class="text-[11px] font-bold text-royal-600 shrink-0 ml-2">Costo ${formatUSD(p.cost)}</span>
           </button>
         `).join('');
       }
@@ -3605,15 +3930,15 @@
     function addProductToRecompra(productId) {
       const prod = state.products.find(p => p.id === productId);
       if (!prod) return;
-      const existing = invRecompraList.find(i => i.productId === productId);
-      if (existing) {
-        existing.qty += 1;
+      const ex = invRecompraList.find(i => i.productId === productId);
+      if (ex) {
+        ex.qty += 1;
       } else {
         invRecompraList.push({
           productId: prod.id,
           name: prod.name,
           qty: 1,
-          unitCost: prod.cost || 0
+          unitCost: prod.cost
         });
       }
       document.getElementById('inv-prod-search').value = '';
@@ -3621,264 +3946,221 @@
       renderInvRecompraItems();
     }
 
-    function updateRecompraItem(idx, field, val) {
-      if (!invRecompraList[idx]) return;
-      if (field === 'qty') invRecompraList[idx].qty = Math.max(1, parseInt(val, 10) || 1);
-      if (field === 'unitCost') invRecompraList[idx].unitCost = Math.max(0, parseFloat(val) || 0);
-      renderInvRecompraItems();
-    }
-
-    function removeRecompraItem(idx) {
-      invRecompraList.splice(idx, 1);
+    function updateRecompraItem(idx, field, value) {
+      const item = invRecompraList[idx];
+      if (!item) return;
+      if (field === 'qty') {
+        const q = parseInt(value, 10) || 0;
+        if (q <= 0) invRecompraList.splice(idx, 1);
+        else item.qty = q;
+      } else if (field === 'cost') {
+        item.unitCost = Math.max(0, parseFloat(value) || 0);
+      }
       renderInvRecompraItems();
     }
 
     function renderInvRecompraItems() {
-      const box = document.getElementById('inv-recompra-items');
+      const container = document.getElementById('inv-recompra-items');
       if (invRecompraList.length === 0) {
-        box.innerHTML = '';
+        container.innerHTML = '';
         return;
       }
-      box.innerHTML = invRecompraList.map((item, idx) => `
-        <div class="bg-slate-50 dark:bg-slate-800/80 rounded-xl p-2.5 space-y-2 border border-slate-200 dark:border-slate-700">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHTML(item.name)}</span>
-            <button type="button" onclick="removeRecompraItem(${idx})" class="text-red-500 p-1">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[9px] font-bold uppercase text-slate-400">Unidades</label>
-              <input type="number" min="1" value="${item.qty}" onchange="updateRecompraItem(${idx}, 'qty', this.value)" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-bold" />
-            </div>
-            <div>
-              <label class="block text-[9px] font-bold uppercase text-slate-400">Costo Und ($)</label>
-              <input type="number" step="0.01" min="0" value="${item.unitCost}" onchange="updateRecompraItem(${idx}, 'unitCost', this.value)" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-bold" />
-            </div>
-          </div>
-        </div>
-      `).join('');
 
-      const sumUsd = invRecompraList.reduce((a, i) => a + (i.qty * i.unitCost), 0);
-      if (sumUsd > 0) {
-        document.getElementById('inv-rec-usd').value = sumUsd.toFixed(2);
-        syncInvRecCurrency('usd');
-      }
-      lucide.createIcons();
+      let sumUsd = 0;
+      container.innerHTML = invRecompraList.map((item, idx) => {
+        const sub = item.qty * item.unitCost;
+        sumUsd += sub;
+        return `
+          <div class="bg-slate-50 dark:bg-slate-800/80 rounded-xl p-2.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHTML(item.name)}</span>
+              <button type="button" onclick="updateRecompraItem(${idx}, 'qty', 0)" class="text-red-500 text-xs font-bold">Quitar</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[9px] font-bold uppercase text-slate-400">Cant. a sumar</label>
+                <input type="number" min="1" value="${item.qty}" onchange="updateRecompraItem(${idx}, 'qty', this.value)" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[9px] font-bold uppercase text-slate-400">Costo Unit. ($)</label>
+                <input type="number" step="0.01" min="0" value="${item.unitCost}" onchange="updateRecompraItem(${idx}, 'cost', this.value)" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-bold" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('inv-rec-usd').value = sumUsd.toFixed(2);
+      syncInvRecCurrency('usd');
     }
 
     function syncInvRecCurrency(source) {
       const rate = state.settings.exchangeRate || 1;
-      const usdEl = document.getElementById('inv-rec-usd');
-      const bsEl = document.getElementById('inv-rec-bs');
+      const usdIn = document.getElementById('inv-rec-usd');
+      const bsIn = document.getElementById('inv-rec-bs');
       if (source === 'usd') {
-        const u = parseFloat(usdEl.value) || 0;
-        bsEl.value = u > 0 ? (u * rate).toFixed(2) : '';
+        const u = parseFloat(usdIn.value);
+        bsIn.value = !isNaN(u) && u > 0 ? (u * rate).toFixed(2) : '';
       } else {
-        const b = parseFloat(bsEl.value) || 0;
-        usdEl.value = b > 0 ? (b / rate).toFixed(2) : '';
+        const b = parseFloat(bsIn.value);
+        usdIn.value = !isNaN(b) && b > 0 ? (b / rate).toFixed(2) : '';
       }
     }
 
     function syncInvOtroCurrency(source) {
       const rate = state.settings.exchangeRate || 1;
-      const usdEl = document.getElementById('inv-otro-usd');
-      const bsEl = document.getElementById('inv-otro-bs');
+      const usdIn = document.getElementById('inv-otro-usd');
+      const bsIn = document.getElementById('inv-otro-bs');
       if (source === 'usd') {
-        const u = parseFloat(usdEl.value) || 0;
-        bsEl.value = u > 0 ? (u * rate).toFixed(2) : '';
+        const u = parseFloat(usdIn.value);
+        bsIn.value = !isNaN(u) && u > 0 ? (u * rate).toFixed(2) : '';
       } else {
-        const b = parseFloat(bsEl.value) || 0;
-        usdEl.value = b > 0 ? (b / rate).toFixed(2) : '';
+        const b = parseFloat(bsIn.value);
+        usdIn.value = !isNaN(b) && b > 0 ? (b / rate).toFixed(2) : '';
       }
     }
 
     function saveInvestmentRecord() {
       const isCapitalInjection = document.getElementById('inv-capital-injection').checked;
       const note = document.getElementById('inv-note').value.trim();
-      const rateNow = state.settings.exchangeRate;
-      const nowIso = new Date().toISOString();
+      const rate = state.settings.exchangeRate;
+
+      let usd = 0;
+      let description = '';
 
       if (invType === 'recompra') {
-        if (invRecompraList.length === 0) {
-          showToast('Selecciona o crea al menos un producto para reponer', true);
+        usd = parseFloat(document.getElementById('inv-rec-usd').value) || 0;
+        if (usd <= 0 && invRecompraList.length === 0) {
+          showToast('Selecciona productos o indica el monto de la recompra', true);
           return;
         }
-        const totalUsd = parseFloat(document.getElementById('inv-rec-usd').value) || 0;
-        if (totalUsd <= 0) {
-          showToast('Ingresa el monto total en dólares', true);
-          return;
-        }
-
-        const itemsSaved = invRecompraList.map(item => {
-          const prod = state.products.find(p => p.id === item.productId);
-          const prevCost = prod ? prod.cost : item.unitCost;
-          if (prod) {
-            const oldTotalVal = prod.stock * prod.cost;
-            const newBatchVal = item.qty * item.unitCost;
-            const newStock = prod.stock + item.qty;
-            prod.cost = newStock > 0 ? Number(((oldTotalVal + newBatchVal) / newStock).toFixed(2)) : item.unitCost;
-            prod.stock = newStock;
+        invRecompraList.forEach(item => {
+          const p = state.products.find(prod => prod.id === item.productId);
+          if (p) {
+            p.stock += item.qty;
+            if (item.unitCost > 0) p.cost = item.unitCost;
           }
-          return {
-            productId: item.productId,
-            name: item.name,
-            qty: item.qty,
-            unitCost: item.unitCost,
-            prevCost
-          };
         });
-
-        const summary = 'Recompra: ' + itemsSaved.map(i => `${i.name} (${i.qty} UND)`).join(', ');
-        state.investments.unshift({
-          id: genId('inv'),
-          date: nowIso,
-          type: 'recompra',
-          isCapitalInjection,
-          summary,
-          items: itemsSaved,
-          usd: Number(totalUsd.toFixed(2)),
-          rateAtTime: rateNow,
-          note
-        });
-
-        invRecompraList = [];
-        document.getElementById('inv-rec-usd').value = '';
-        document.getElementById('inv-rec-bs').value = '';
-        renderInvRecompraItems();
+        description = invRecompraList.length > 0
+          ? `Recompra (${invRecompraList.map(i => `${i.qty}x ${i.name}`).join(', ')})`
+          : 'Recompra de mercancía';
       } else {
-        const desc = document.getElementById('inv-otro-desc').value.trim();
-        const totalUsd = parseFloat(document.getElementById('inv-otro-usd').value) || 0;
-        if (!desc || totalUsd <= 0) {
-          showToast('Completa la descripción y el monto', true);
+        description = document.getElementById('inv-otro-desc').value.trim();
+        usd = parseFloat(document.getElementById('inv-otro-usd').value) || 0;
+        if (!description || usd <= 0) {
+          showToast('Completa la descripción y el monto en dólares', true);
           return;
         }
-
-        state.investments.unshift({
-          id: genId('inv'),
-          date: nowIso,
-          type: 'otro',
-          isCapitalInjection,
-          summary: desc,
-          items: [],
-          usd: Number(totalUsd.toFixed(2)),
-          rateAtTime: rateNow,
-          note
-        });
-
-        document.getElementById('inv-otro-desc').value = '';
-        document.getElementById('inv-otro-usd').value = '';
-        document.getElementById('inv-otro-bs').value = '';
       }
 
+      state.investments.unshift({
+        id: genId('inv'),
+        date: new Date().toISOString(),
+        type: invType,
+        isCapitalInjection,
+        description,
+        note,
+        usd: Number(usd.toFixed(2)),
+        bs: Number((usd * rate).toFixed(2)),
+        rate
+      });
+
+      invRecompraList = [];
+      document.getElementById('inv-recompra-items').innerHTML = '';
+      document.getElementById('inv-rec-usd').value = '';
+      document.getElementById('inv-rec-bs').value = '';
+      document.getElementById('inv-otro-desc').value = '';
+      document.getElementById('inv-otro-usd').value = '';
+      document.getElementById('inv-otro-bs').value = '';
       document.getElementById('inv-note').value = '';
       document.getElementById('inv-capital-injection').checked = false;
+
       saveState();
-      renderAll();
       renderInversiones();
-      showToast('Inversión registrada');
+      renderPanel();
+      showToast('Inversión registrada y stock actualizado');
     }
 
-    function requestDeleteInvestment(invId) {
-      const inv = state.investments.find(i => i.id === invId);
-      if (!inv) return;
-      openConfirmModal(
-        'Eliminar inversión',
-        'Si es una recompra, se restarán del stock las unidades ingresadas y se restaurará su costo anterior.',
-        () => {
-          if (inv.type === 'recompra' && Array.isArray(inv.items)) {
-            inv.items.forEach(item => {
-              const p = state.products.find(prod => prod.id === item.productId);
-              if (p) {
-                p.stock = Math.max(0, p.stock - item.qty);
-                if (typeof item.prevCost === 'number') p.cost = item.prevCost;
-              }
-            });
-          }
-          state.investments = state.investments.filter(i => i.id !== inv.id);
-          saveState();
-          renderAll();
-          renderInversiones();
-          showToast('Inversión eliminada');
-        }
-      );
+    function deleteInvestment(id) {
+      state.investments = state.investments.filter(i => i.id !== id);
+      saveState();
+      renderInversiones();
+      renderPanel();
+      showToast('Inversión eliminada');
     }
 
     function renderInversiones() {
       document.getElementById('inv-rec-rate-hint').textContent = `Tasa: ${formatRate(state.settings.exchangeRate)}`;
       const list = document.getElementById('inversiones-list');
       if (state.investments.length === 0) {
-        list.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Sin inversiones registradas.</div>`;
+        list.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Sin inversiones registradas.</div>`;
         return;
       }
 
-      list.innerHTML = state.investments.map(inv => `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 space-y-1.5 shadow-sm">
-          <div class="flex items-center justify-between">
+      list.innerHTML = state.investments.map(i => `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-royal-50 dark:bg-royal-950/60 text-royal-600 dark:text-royal-300">
-                ${inv.type === 'recompra' ? 'Recompra De Mercancía' : 'Otro'}
-              </span>
-              ${inv.isCapitalInjection ? `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Inyección</span>` : ''}
+              <p class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(i.description)}</p>
+              ${i.isCapitalInjection ? `<span class="text-[9px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full shrink-0">Inyección capital</span>` : ''}
             </div>
-            <span class="text-sm font-extrabold text-slate-900 dark:text-white">${formatUSD(inv.usd)}</span>
+            <p class="text-[11px] text-slate-400">${formatDateTime(i.date)} · ${formatBs(i.usd, i.rate)}</p>
           </div>
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-bold text-slate-800 dark:text-slate-200">${escapeHTML(inv.summary)}</p>
-              <p class="text-[11px] text-slate-400">${formatDateTime(inv.date)}${inv.note ? ' · ' + escapeHTML(inv.note) : ''}</p>
-            </div>
-            <div class="text-right shrink-0 flex items-center gap-2">
-              <span class="text-[11px] text-slate-400">${formatBs(inv.usd, inv.rateAtTime)}</span>
-              <button onclick="requestDeleteInvestment('${inv.id}')" class="text-red-500 p-1">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs font-extrabold text-royal-600 dark:text-royal-400">${formatUSD(i.usd)}</span>
+            <button onclick="deleteInvestment('${i.id}')" class="text-slate-400 hover:text-red-500 p-1">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
           </div>
         </div>
       `).join('');
       lucide.createIcons();
     }
 
-    // ==================== AJUSTES, RESPALDO Y REINICIO ====================
+    // ==================== AJUSTES, RESPALDO JSON Y REINICIO ====================
     function renderAjustes() {
-      document.getElementById('set-cloud-url').value = cloudConfig.url || '';
-      document.getElementById('set-cloud-pin').value = cloudConfig.pin || '';
-      const hasCloud = Boolean(cloudConfig.url && cloudConfig.pin);
-      document.getElementById('set-cloud-actions').classList.toggle('hidden', !hasCloud);
-
       document.getElementById('set-ticket-footer').value = state.settings.ticketFooter || '';
-      document.getElementById('set-low-stock').value = state.settings.lowStockThreshold;
-
-      const isAuto = state.settings.rateMode === 'auto';
-      document.getElementById('set-sync-label').textContent = isAuto
-        ? `Todo sincronizado · ${state.settings.lastSync ? formatDateTime(state.settings.lastSync) : 'BCV Oficial'}`
-        : 'Usando tasa manual personalizada';
-      document.getElementById('set-rate-mode-text').textContent = isAuto ? 'Modo automático activo' : 'Modo manual activo';
+      document.getElementById('set-low-stock').value = state.settings.lowStockThreshold || 3;
       document.getElementById('set-rate-value').textContent = formatRate(state.settings.exchangeRate);
+      document.getElementById('set-rate-mode-text').textContent = state.settings.rateMode === 'auto'
+        ? 'Modo automático activo'
+        : 'Modo manual activo';
+      document.getElementById('set-sync-label').textContent = state.settings.lastSync
+        ? `Sincronizado BCV · ${formatDateTime(state.settings.lastSync)}`
+        : 'Sincronizado BCV';
+
+      const urlIn = document.getElementById('set-cloud-url');
+      const pinIn = document.getElementById('set-cloud-pin');
+      const actionsBox = document.getElementById('set-cloud-actions');
+      if (urlIn && document.activeElement !== urlIn) urlIn.value = cloudConfig.url || '';
+      if (pinIn && document.activeElement !== pinIn) pinIn.value = cloudConfig.pin || '';
+      if (actionsBox) {
+        actionsBox.classList.toggle('hidden', !(cloudConfig.url && cloudConfig.pin));
+      }
       applyTheme();
     }
 
     function saveSettingsFields() {
       state.settings.ticketFooter = document.getElementById('set-ticket-footer').value;
-      const low = parseInt(document.getElementById('set-low-stock').value, 10);
-      if (low >= 1) state.settings.lowStockThreshold = low;
+      state.settings.lowStockThreshold = Math.max(1, parseInt(document.getElementById('set-low-stock').value, 10) || 3);
       saveState();
       renderPanel();
       renderInventario();
-      showToast('Configuración guardada');
+      showToast('Ajustes guardados');
     }
 
     function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const payload = JSON.stringify(state, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `novatek-respaldo-${toLocalDateStr()}.json`;
+      a.download = `Novatek_Respaldo_${toLocalDateStr(new Date())}.json`;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Respaldo JSON exportado');
+      showToast('Respaldo JSON descargado');
     }
 
     function importBackup(e) {
@@ -3888,16 +4170,15 @@
       reader.onload = ev => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          if (!Array.isArray(parsed.products) || !parsed.settings) throw new Error('Inválido');
+          if (!parsed || typeof parsed !== 'object') throw new Error('Archivo inválido');
           applyStateObject(parsed);
           saveState();
           renderAll();
-          showToast('Respaldo restaurado');
-        } catch {
-          showToast('Archivo JSON inválido', true);
-        } finally {
-          e.target.value = '';
+          showToast('Respaldo restaurado correctamente');
+        } catch (err) {
+          showToast('El archivo JSON no es válido', true);
         }
+        e.target.value = '';
       };
       reader.readAsText(file);
     }
@@ -3905,17 +4186,30 @@
     function requestResetBusiness() {
       openConfirmModal(
         'Reiniciar negocio',
-        '¿Estás completamente seguro? Se borrarán todos tus productos, ventas, fiados, clientes, gastos e inversiones para empezar desde cero.',
+        'Esto borrará todos tus productos, ventas, fiados, gastos e inversiones para empezar desde cero. ¿Estás seguro?',
         () => {
           localStorage.removeItem(STORAGE_KEY);
-          state.products = [];
-          state.categories = [];
-          state.sales = [];
-          state.credits = [];
-          state.clients = [];
-          state.expenses = [];
-          state.investments = [];
           cart = [];
+          checkoutClientId = '';
+          checkoutDiscount = 0;
+          state = {
+            updatedAt: Date.now(),
+            products: [],
+            categories: [],
+            sales: [],
+            credits: [],
+            clients: [],
+            expenses: [],
+            investments: [],
+            settings: {
+              rateMode: 'auto',
+              exchangeRate: state.settings.exchangeRate,
+              lastSync: state.settings.lastSync,
+              lowStockThreshold: 3,
+              ticketFooter: '¡Gracias por su compra!',
+              theme: state.settings.theme
+            }
+          };
           saveState();
           renderAll();
           switchTab('panel');
@@ -3924,22 +4218,30 @@
       );
     }
 
-    // ==================== RENDER GENERAL ====================
+    // ==================== RENDER GLOBAL ====================
     function renderAll() {
-      applyTheme();
       renderPanel();
       renderVender();
       renderInventario();
       renderFiados();
       renderAjustes();
+      if (activeSubView === 'historial') renderHistorial();
+      if (activeSubView === 'clientes') renderClientes();
+      if (activeSubView === 'bitacora') renderBitacora();
+      if (activeSubView === 'gastos') renderGastos();
+      if (activeSubView === 'inversiones') renderInversiones();
       lucide.createIcons();
     }
 
+    // Inicialización al cargar
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      applyTheme();
       renderAll();
+      if (cloudConfig.url && cloudConfig.pin) {
+        pullFromCloud('auto');
+      }
       syncBCVRate(false);
-      pullFromCloud('auto');
     });
   </script>
 </body>
